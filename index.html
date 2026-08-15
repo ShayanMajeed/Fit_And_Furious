@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit & Furious Gym</title>
+    <meta name="description" content="Fit & Furious Gym in Block 2, Nazimabad No. 2, Karachi. Top fitness center for strength training, cardio, and personal coaching. Call/WhatsApp now to join!">
+    <meta name="keywords" content="Gym in Nazimabad, Fitness Center Karachi, Fit & Furious Gym, Personal Trainer Nazimabad, Gym near Skating Yard Block 2">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --bg-surface: #1e1e24;
+            --primary-red: #ff2a00;
+            --primary-orange: #ff5500;
+            --accent-gradient: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            --text-main: #f0f0f5;
+            --text-muted: #a0a0ab;
+            --font-heading: 'Teko', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --radius-sm: 6px;
+            --radius-lg: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+        h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); color: #fff; margin-bottom: 0.5rem; }
+        h3 { font-size: 1.8rem; }
+
+        .text-gradient {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* Utility Components */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.8rem 1.8rem;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255, 42, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 42, 0, 0.6);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1eb956;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-orange);
+            color: #fff;
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 999;
+            text-decoration: none;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Section Layouts */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        /* 1. HOME / HERO SECTION */
+        #home {
+            min-height: 100vh;
+            background: linear-gradient(180deg, rgba(10,10,12,0.6) 0%, rgba(10,10,12,1) 100%), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding-top: 8rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tagline {
+            color: var(--primary-orange);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title {
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Quick Info Bar */
+        .quick-info-bar {
+            background: var(--bg-card);
+            border-top: 2px solid var(--primary-red);
+            border-bottom: 1px solid var(--bg-surface);
+            padding: 1.5rem 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Highlights */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+        }
+
+        .highlight-card i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        /* 2. ABOUT US */
+        #about {
+            background: var(--bg-surface);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--bg-card);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 3. SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .service-body {
+            padding: 1.5rem;
+        }
+
+        .service-body h3 {
+            color: var(--primary-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        /* 4. PRICING */
+        #pricing {
+            background: var(--bg-surface);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gradient);
+            color: #fff;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: #fff;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-family: var(--font-body);
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features i {
+            color: var(--primary-orange);
+        }
+
+        /* 5. TIMINGS & LOCATION */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+
+        .schedule-table th {
+            background: var(--bg-surface);
+            color: var(--primary-orange);
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 2px solid var(--bg-surface);
+        }
+
+        /* 6. GALLERY & LIGHTBOX */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 220px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: var(--radius-sm);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        /* 7. CONTACT US & FORM */
+        #contact {
+            background: var(--bg-surface);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-orange);
+        }
+
+        .instagram-preview {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* 8. FOOTER */
+        footer {
+            background: #050507;
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid var(--bg-surface);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-surface);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-gradient);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-wrapper, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .pricing-card.popular {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/923100005247?text=Hi%20Fit%20%26%20Furious%20Gym,%20I%20want%20to%20inquire%20about%20membership." 
+       class="floating-whatsapp" 
+       target="_blank" 
+       title="Chat with us on WhatsApp"
+       aria-label="Contact via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Sticky Navigation Bar -->
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="logo">FIT <span>&</span> FURIOUS</a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Membership</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-tagline">Nazimabad No. 2, Karachi</p>
+                <h1 class="hero-title">UNLEASH YOUR <span class="text-gradient">INNER BEAST</span></h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px;">
+                    Transform your body with high-intensity strength equipment, professional personal trainers, and an energetic workout environment.
+                </p>
+                <div class="hero-btns">
+                    <a href="tel:+923100005247" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+                    <a href="https://wa.me/923100005247?text=Hi%20Fit%20%26%20Furious%20Gym,%20I%20want%20to%20join!" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                    <a href="https://maps.google.com/?q=Skating+Yard+Complex+Fitness+Center+Block+2+Nazimabad+Karachi" target="_blank" class="btn btn-outline"><i class="fas fa-location-dot"></i> Get Directions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <div class="quick-info-bar">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>TIMINGS</h4>
+                        <p>Mon - Sat: 6:00 AM – 12:00 AM | Sun: Closed</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>LOCATION</h4>
+                        <p>Skating Yard Complex, Block 2, Nazimabad No. 2</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>
+                        <h4>PHONE</h4>
+                        <p>+92 310 0005247</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlights / Why Choose Us Section -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>WHY CHOOSE <span class="text-gradient">FIT & FURIOUS</span></h2>
+                <p>Designed for dedicated fitness enthusiasts and beginners looking for raw results.</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Modern Machines</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Heavy-duty biomechanical strength machinery and complete free weight sets.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-user-ninja"></i>
+                    <h3>Certified Trainers</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Tailored instruction and personal coaching to help you smash fitness goals safely.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-fire"></i>
+                    <h3>Hardcore Ambience</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">High-energy lights, intense workout soundscapes, and an inspiring fitness community.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Flexible Plans</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Budget-friendly monthly, quarterly, and annual rates with zero hidden charges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT US SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Gym Interior">
+                </div>
+                <div>
+                    <h2>ABOUT <span class="text-gradient">FIT & FURIOUS GYM</span></h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                        Located inside the landmark Skating Yard Complex in Nazimabad No. 2, Fit & Furious Gym was established to offer high-intensity strength, conditioning, and transformation programs to the community of Karachi.
+                    </p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Whether your objective is body transformation, heavy muscle building, fat loss, or maintaining core athleticism, our gym brings together top-grade heavy machinery, skilled coaches, and a supportive, intense atmosphere.
+                    </p>
+                    <a href="#pricing" class="btn btn-primary">Check Memberships</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES / FACILITIES SECTION -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>OUR <span class="text-gradient">SERVICES & FACILITIES</span></h2>
+                <p>Everything you need for a complete body sculpting and cardiovascular conditioning routine.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80" alt="Weight Training" class="service-img">
+                    <div class="service-body">
+                        <h3>Weight Training</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Full rack of dumbbells, Olympic barbells, power cages, and specialized isolation machines.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=600&q=80" alt="Cardio Zone" class="service-img">
+                    <div class="service-body">
+                        <h3>Cardio Zone</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Commercial treadmills, elliptical trainers, and spin bikes to boost endurance and burn fat.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80" alt="Personal Training" class="service-img">
+                    <div class="service-body">
+                        <h3>Personal Coaching</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">One-on-one sessions customized around your fitness level, goals, and schedule.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80" alt="Group Training" class="service-img">
+                    <div class="service-body">
+                        <h3>Group Circuits</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Energetic group conditioning sessions designed for stamina, strength, and camaraderie.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80" alt="Nutrition Guidance" class="service-img">
+                    <div class="service-body">
+                        <h3>Nutrition Guidance</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Custom meal plans and macro advice focused on sustainable Pakistani dietary habits.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=600&q=80" alt="Locker Facilities" class="service-img">
+                    <div class="service-body">
+                        <h3>Equipment Highlights</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Cable crossovers, leg presses, Smith machines, preacher benches, and resistance bands.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MEMBERSHIP & PRICING -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>MEMBERSHIP <span class="text-gradient">PLANS</span></h2>
+                <p>Transparent pricing with no long-term hidden lock-ins. Select the plan that fits your journey.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div>
+                        <h3>MONTHLY</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Standard Regular Membership</p>
+                        <div class="price">PKR 3,500 <span>/ month</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Full Gym Access</li>
+                            <li><i class="fas fa-check"></i> Cardio Zone Access</li>
+                            <li><i class="fas fa-check"></i> General Trainer Support</li>
+                            <li><i class="fas fa-check"></i> Locker Room Access</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/923100005247?text=Hi,%20I'm%20interested%20in%20the%20Monthly%20Plan" class="btn btn-outline" target="_blank">Select Plan</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div>
+                        <h3>QUARTERLY</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">3-Month Transformation Package</p>
+                        <div class="price">PKR 9,000 <span>/ 3 months</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> All Monthly Plan Benefits</li>
+                            <li><i class="fas fa-check"></i> Free Workout Plan Chart</li>
+                            <li><i class="fas fa-check"></i> Free Dietary Consultation</li>
+                            <li><i class="fas fa-check"></i> Discounted Personal Training</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/923100005247?text=Hi,%20I'm%20interested%20in%20the%20Quarterly%20Plan" class="btn btn-primary" target="_blank">Select Plan</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div>
+                        <h3>ANNUAL</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">12-Month Dedicated Athlete</p>
+                        <div class="price">PKR 30,000 <span>/ year</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Unrestricted All-Year Access</li>
+                            <li><i class="fas fa-check"></i> Personalized Diet Plan</li>
+                            <li><i class="fas fa-check"></i> 2 Free Personal Training Sessions</li>
+                            <li><i class="fas fa-check"></i> Priority Trainer Consultation</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/923100005247?text=Hi,%20I'm%20interested%20in%20the%20Annual%20Plan" class="btn btn-outline" target="_blank">Select Plan</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Need customized personal training packages or corporate deals?</p>
+                <a href="https://wa.me/923100005247?text=Hi,%20I'd%20like%20to%20inquire%20about%20a%20Custom%20Gym%20Plan" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Inquire for Custom Plans</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TIMINGS & LOCATION -->
+    <section id="schedule">
+        <div class="container">
+            <div class="section-header">
+                <h2>TIMINGS & <span class="text-gradient">LOCATION</span></h2>
+                <p>Visit us in Nazimabad Block 2 or plan your training hours around our weekly schedule.</p>
+            </div>
+            
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Opening Hours</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monday - Saturday</td>
+                        <td>6:00 AM – 12:00 AM (Midnight)</td>
+                        <td><span style="color: #25d366; font-weight: bold;">Open</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>Closed</td>
+                        <td><span style="color: var(--primary-red); font-weight: bold;">Closed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.3621422791637!2d67.027014!3d24.919702!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU1JzEwLjkiTiA2N8KwMDEnMzcuMiJF!5e0!3m2!1sen!2spk!4v1680000000000!5m2!1sen!2spk" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="https://maps.google.com/?q=Skating+Yard+Complex+Fitness+Center+Block+2+Nazimabad+Karachi" target="_blank" class="btn btn-primary"><i class="fas fa-directions"></i> Open in Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GALLERY -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>GYM <span class="text-gradient">GALLERY</span></h2>
+                <p>Get a visual tour of our floor space, premium weight setups, and training floor.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=80" alt="Gym Setup">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=500&q=80" alt="Weight Area">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=500&q=80" alt="Training Session">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=500&q=80" alt="Cardio Equipment">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Element -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged View">
+    </div>
+
+    <!-- Instagram Link Preview Container -->
+    <div class="container">
+        <div class="instagram-preview">
+            <i class="fab fa-instagram" style="font-size: 3rem; color: var(--primary-orange); margin-bottom: 0.5rem;"></i>
+            <h3>FOLLOW OUR JOURNEY ON INSTAGRAM</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Stay motivated with daily member transformations, exercise tips, and updates.</p>
+            <a href="https://instagram.com/fitandfuriousgym" target="_blank" class="btn btn-outline">@fitandfuriousgym</a>
+        </div>
+    </div>
+
+    <!-- 7. CONTACT US -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>GET IN <span class="text-gradient">TOUCH</span></h2>
+                <p>Have questions regarding admission or personal training? Reach out to us directly.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div>
+                    <h3>FIT & FURIOUS GYM</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        Skating Yard Complex & Fitness Center, Block 2, Nazimabad No. 2, Karachi, 74600
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <a href="tel:+923100005247" class="btn btn-primary"><i class="fas fa-phone"></i> Call +92 310 0005247</a>
+                        <a href="https://wa.me/923100005247" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                        <a href="https://instagram.com/fitandfuriousgym" target="_blank" class="btn btn-outline"><i class="fab fa-instagram"></i> Instagram Profile</a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="gym-contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required placeholder="e.g. Ali Khan">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp Number</label>
+                            <input type="tel" id="phone" required placeholder="e.g. 0300 1234567">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Ask about timings, fee structure, trainers..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#home" class="logo" style="margin-bottom: 1rem;">FIT <span>&</span> FURIOUS</a>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">
+                        Your premier gym in Nazimabad No. 2, Karachi. Built for fitness enthusiasts, bodybuilders, and anyone dedicated to health.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/fitandfuriousgym" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/923100005247" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Membership</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACT INFO</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-orange);"></i> Skating Yard Complex, Block 2, Nazimabad No. 2, Karachi
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-phone" style="color: var(--primary-orange);"></i> +92 310 0005247
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fas fa-clock" style="color: var(--primary-orange);"></i> Mon - Sat: 6:00 AM - 12:00 AM
+                    </p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 Fit & Furious Gym. All Rights Reserved. | Nazimabad No. 2, Karachi
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Auto Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        // Lightbox functionality
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Contact Form to WhatsApp Redirect
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            const text = `Name: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AMessage: ${encodeURIComponent(message)}`;
+            window.open(`https://wa.me/923100005247?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
